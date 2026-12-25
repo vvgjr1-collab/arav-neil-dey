@@ -1,0 +1,236 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/newsreader/opsz.css';
+
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
+
+  --color-paper: #f4f1e9;
+  --color-sheet: #fffdf8;
+  --color-ink: #15151a;
+  --color-muted: #5e5c56;
+  --color-line: #cfcabd;
+  --color-accent: #2b5743;
+  --color-sage: #9cbca4;
+
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper) url('./assets/paper.webp') 0 0 / 420px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--color-accent); color: var(--color-sheet); }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+/* Page frame: one gutter and one 12-column grid used by every section. */
+@utility frame {
+  width: 100%;
+  max-width: 100rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 2.8vw, 2.75rem);
+}
+@utility grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 1.8vw, 1.75rem);
+}
+
+/* Paper grain, laid over whatever background colour an element has. */
+@utility textured {
+  background-image: url('./assets/paper.webp');
+  background-size: 420px;
+}
+@utility textured-ink {
+  background-image: url('./assets/paper-ink.webp');
+  background-size: 420px;
+}
+
+/* The back of a project folder, with its tab. */
+@utility folder-back {
+  background-color: #e3d9c6;
+  border-radius: 0 4px 4px 4px;
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 0;
+    width: 34%;
+    height: 0.85rem;
+    background: inherit;
+    border-radius: 4px 4px 0 0;
+  }
+}
+
+/* Type scale. Newsreader's optical sizing sharpens the serif as it grows. */
+@utility type-nameplate {
+  font-family: var(--font-serif);
+  font-size: 17.3cqw;
+  font-variation-settings: 'opsz' 72;
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+}
+@utility type-hero {
+  font-family: var(--font-serif);
+  font-size: clamp(2.9rem, 5.9vw, 6.4rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+@utility type-display {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 7vw, 7.4rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+@utility type-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.7vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.028em;
+}
+@utility drop-cap {
+  &::first-letter {
+    float: left;
+    font-size: 5.1em;
+    line-height: 0.72;
+    padding: 0.07em 0.09em 0 0;
+    color: var(--color-accent);
+  }
+}
+@utility type-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 1.75vw, 1.7rem);
+  line-height: 1.36;
+  letter-spacing: -0.01em;
+}
+@utility type-body {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+@utility type-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Links whose underline redraws on hover */
+@utility link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 0.15em;
+  transition: background-size 0.45s var(--ease-out-soft);
+  &:hover { background-size: 0 1px; background-position: 100% 100%; }
+}
+
+.pulse { position: relative; }
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulse 2.6s ease-out infinite;
+}
+@keyframes pulse {
+  from { transform: scale(1); opacity: 0.55; }
+  70%, to { transform: scale(3); opacity: 0; }
+}
+
+/* Opening sequence: the nameplate rises, then the cover is unveiled. */
+.mark-roll { animation: mark-roll 2.6s var(--ease-out-soft); }
+@keyframes mark-roll { 0%, 60% { transform: translateY(-50%); } }
+.enter-rise { display: inline-block; animation: enter-rise 1.1s var(--ease-out-soft) both; }
+.enter-unveil { animation: enter-unveil 1.2s 0.35s var(--ease-out-soft) both; }
+.enter-fade { animation: enter-fade 0.9s 0.3s var(--ease-out-soft) both; }
+@keyframes enter-rise { from { transform: translateY(110%); } }
+@keyframes enter-unveil { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+@keyframes enter-fade { from { opacity: 0; transform: translateY(18px); } }
+
+/* Staged motion: resting states first, then the "before" states that a
+   <Stage> releases. Without JS or with reduced motion only rest applies. */
+.rise { transition: translate 0.95s var(--ease-out-soft); }
+.grow-up { transform-origin: bottom; transition: scale 0.9s var(--ease-out-soft); }
+.drain { transform-origin: bottom; scale: 1 0; transition: scale 0.8s var(--ease-out-soft); }
+.late { transition: opacity 0.5s; }
+.tile { transition: opacity 0.3s, scale 0.45s var(--ease-out-soft); }
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-stage='out'] .rise { translate: 0 115%; }
+  [data-stage='out'] .grow-up { scale: 1 0; }
+  [data-stage='out'] .drain { scale: 1 1; }
+  [data-stage='out'] .late { opacity: 0; }
+  [data-stage='out'] .tile { opacity: 0; scale: 0.3; }
+}
+
+/* Shadow pictures (Shadow.tsx). Units are the drawing's own; each runs once. */
+.sh-tail { transform-origin: 625px 1100px; }
+.sh-jaw { transform-origin: 300px 580px; }
+.sh-bag { transform-origin: 470px 1082px; }
+.sh-tag { transform-origin: 536px 517px; }
+[data-playing] {
+  .sh-arrow-a { animation: sh-slide 4.8s var(--ease-out-soft); }
+  .sh-arrow-c { animation: sh-slide 4.8s 0.12s var(--ease-out-soft); }
+  .sh-arrow-b { animation: sh-draw 4.8s; }
+  .sh-tail { animation: sh-wag 0.4s 12 ease-in-out alternate; }
+  .sh-jaw { animation: sh-pant 0.3s 16 ease-in-out alternate; }
+  .sh-drop { animation: sh-drop 0.95s cubic-bezier(0.5, 0, 0.9, 0.6) backwards; }
+  .sh-bag { animation: sh-give 0.95s 0.85s 3; }
+  .sh-tag { animation: sh-swing 0.95s 0.85s 3 ease-out; }
+}
+@keyframes sh-slide {
+  0%, 100% { transform: none; }
+  12% { transform: translateY(560px); }
+  30%, 40% { transform: none; }
+}
+@keyframes sh-draw {
+  0% { transform: none; animation-timing-function: ease-in-out; }
+  12% { transform: translateY(640px); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  34% { transform: none; }
+  42% { transform: translateY(26px); animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5); }
+  58% { transform: translateY(-1350px); animation-timing-function: step-end; }
+  66% { transform: translateY(660px); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  92%, 100% { transform: none; }
+}
+@keyframes sh-wag { to { transform: rotate(-30deg); } }
+@keyframes sh-pant { to { transform: rotate(13deg); } }
+@keyframes sh-drop {
+  from { transform: translateY(-900px) rotate(var(--turn)); }
+  to { transform: translateY(80px); }
+}
+@keyframes sh-give {
+  0%, 45%, 100% { transform: none; }
+  14% { transform: scale(1.02, 0.965); }
+  28% { transform: scale(0.995, 1.008); }
+}
+@keyframes sh-swing {
+  0%, 100% { transform: none; }
+  20% { transform: rotate(7deg); }
+  50% { transform: rotate(-4deg); }
+  75% { transform: rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
+@media print {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
